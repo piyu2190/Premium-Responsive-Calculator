@@ -1,0 +1,258 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #5a082d, #8b0000, #b22234, #e32636);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 10px; /* padding for small devices */
+}
+
+/* ---------- Animated Background ---------- */
+.background-animation {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(135deg, #5a082d, #8b0000, #b22234, #e32636);
+  overflow: hidden;
+}
+
+.background-animation div {
+  position: absolute;
+  bottom: -110px;
+  border-radius: 50%;
+  /* Brighter, visible fiery bubbles with glow */
+  background: radial-gradient(circle at 40% 40%, #ff3d00cc, #d7263d99 70%, #b20a2c55 100%);
+  box-shadow: 0 0 24px 3px #ff3d0044, 0 0 80px 18px #dd424444;
+  animation: floatup linear infinite;
+  filter: blur(0.2px);
+}
+
+@keyframes floatup {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(0.1px);
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.3);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+/* ---------- Stars ---------- */
+.star {
+  position: absolute;
+  width: 14px; height: 14px;
+  background: transparent;
+  box-shadow: 0 0 16px 6px #fff6, 0 0 22px 12px #ffe59988;
+  border-radius: 50%;
+  animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .2; filter: blur(1.5px);}
+  40% { opacity: .8; filter: blur(0);}
+  65% { opacity: .5; filter: blur(1px);}
+}
+
+/* ---------- Polygons ---------- */
+.polygon {
+  position: absolute;
+  width: 0; height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 18px solid #ffe066cc;
+  opacity: 0.65;
+  animation: floatupPolygon linear infinite, spin 7s linear infinite;
+  filter: drop-shadow(0 0 8px #ffe79966);
+}
+
+@keyframes floatupPolygon {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: .60;
+  }
+  60% {
+    opacity: .95;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.12) rotate(360deg);
+    opacity: .10;
+  }
+}
+@keyframes spin {
+  to { transform: rotate(360deg);}
+}
+
+/* ---------- Calculator Styles ---------- */
+.calculator {
+  width: 350px;
+  max-width: 100%;
+  padding: 28px 34px 40px 34px;
+  background: linear-gradient(135deg, #181818 62%, #462300 100%);
+  border-radius: 22px;
+  box-shadow:
+    0 8px 32px 0 rgba(24, 16, 16, 0.27),
+    0 0 30px 2px rgba(224, 180, 70, 0.09);
+  border: 1.4px solid rgba(224, 180, 70, 0.18);
+  color: #ffedbf;
+  user-select: none;
+}
+
+#display {
+  width: 100%;
+  height: 70px;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  padding: 15px 20px;
+  border-radius: 15px;
+  border: none;
+  background: rgba(49, 26, 18, 0.92);
+  color: #ffe799;
+  text-align: right;
+  box-shadow:
+    0 2px 8px rgba(255,208,75, 0.055) inset;
+  caret-color: #ffaf3f;
+  overflow-x: auto;
+}
+
+/* Grid for buttons */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.btn {
+  padding: 22px 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 15px;
+  background: rgba(224,180,70, 0.13);
+  color: #ffe799;
+  cursor: pointer;
+  box-shadow:
+    4px 4px 11px #2d1202,
+    -2px -2px 10px #ffe79922 inset;
+  transition: background 0.27s, box-shadow 0.25s, transform 0.1s;
+  user-select: none;
+}
+
+.btn:hover:not(.equal):not(.operator):not(.clear):not(.delete) {
+  background: rgba(224, 180, 70, 0.21);
+  color: #fff4d6;
+  transform: translateY(-2px);
+  box-shadow:
+    8px 8px 15px #241400,
+    -6px -6px 12px #ffe79955 inset;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Operator buttons */
+.operator {
+  background: linear-gradient(135deg, #fe7200 50%, #ffbe62 100%);
+  color: #fff;
+  box-shadow: 2px 2px 12px #a04a00;
+}
+
+.operator:hover {
+  background: linear-gradient(135deg, #ffbb51 10%, #fe7200 95%);
+  color: #fff9ec;
+}
+
+/* Equal button */
+.equal {
+  background: linear-gradient(135deg, #ffc300 30%, #c99700 100%);
+  color: #6a3d00;
+  grid-row: span 2;
+  box-shadow: 2px 2px 14px #a47f07;
+}
+
+.equal:hover {
+  background: linear-gradient(135deg, #ffe066 10%, #ffb300 95%);
+  color: #835400;
+}
+
+/* Clear button */
+.clear {
+  background: linear-gradient(135deg, #d7263d 55%, #92112e 100%);
+  color: #ffd2d2;
+  box-shadow: 2px 2px 10px #63101a;
+}
+
+.clear:hover {
+  background: linear-gradient(135deg, #ff9999 10%, #e14c5b 95%);
+  color: #fff;
+}
+
+/* Delete button */
+.delete {
+  background: linear-gradient(135deg, #adadad 55%, #474747 100%);
+  color: #ffffff;
+  box-shadow: 2px 2px 10px #222629;
+}
+
+.delete:hover {
+  background: linear-gradient(135deg, #ffffff 10%, #5c5c5c 82%);
+  color: #d7af7b;
+}
+
+/* Zero button spans two columns */
+.zero {
+  grid-column: span 2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  body {
+    padding: 6px;
+  }
+  .calculator {
+    width: 100%;
+    padding: 20px 20px 35px 20px;
+    border-radius: 15px;
+  }
+  #display {
+    height: 50px;
+    font-size: 2rem;
+    padding: 15px 15px;
+  }
+  .btn {
+    padding: 18px 0;
+    font-size: 1.15rem;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  .btn {
+    padding: 14px 0;
+    font-size: 1rem;
+  }
+  #display {
+    height: 45px;
+    font-size: 1.6rem;
+    padding: 12px 12px;
+  }
+}

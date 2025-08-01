@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premium Animated Responsive Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-animation">
+    <!-- Floating bubbles -->
+    <div style="width:40px; height:40px; left:15%; animation-duration:18s;"></div>
+    <div style="width:80px; height:80px; left:70%; animation-duration:25s;"></div>
+    <div style="width:30px; height:30px; left:40%; animation-duration:21s;"></div>
+    <div style="width:50px; height:50px; left:55%; animation-duration:29s;"></div>
+    <div style="width:60px; height:60px; left:80%; animation-duration:32s;"></div>
+    <div style="width:70px; height:70px; left:20%; animation-duration:27s;"></div>
+
+    <!-- Twinkling stars -->
+    <div class="star" style="left:10%; animation-duration:11s; top:40%;"></div>
+    <div class="star" style="left:78%; animation-duration:16s; top:22%;"></div>
+    <div class="star" style="left:32%; animation-duration:14s; top:67%;"></div>
+
+    <!-- Floating rotating polygons -->
+    <div class="polygon" style="left:55%; animation-duration:19s;"></div>
+    <div class="polygon" style="left:48%; animation-duration:15s;"></div>
+  </div>
+
+  <div class="calculator">
+    <input type="text" id="display" disabled />
+
+    <div class="buttons">
+      <button class="btn clear">C</button>
+      <button class="btn delete">⌫</button>
+      <button class="btn operator">÷</button>
+      <button class="btn operator">×</button>
+
+      <button class="btn">7</button>
+      <button class="btn">8</button>
+      <button class="btn">9</button>
+      <button class="btn operator">-</button>
+
+      <button class="btn">4</button>
+      <button class="btn">5</button>
+      <button class="btn">6</button>
+      <button class="btn operator">+</button>
+
+      <button class="btn">1</button>
+      <button class="btn">2</button>
+      <button class="btn">3</button>
+      <button class="btn equal">=</button>
+
+      <button class="btn zero">0</button>
+      <button class="btn">.</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
